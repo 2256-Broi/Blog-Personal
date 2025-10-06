@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Personal</title>
+    <link rel="stylesheet" href="../static/styles/styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar_logo">
+            <img src="../static/styles/logoSB.jpg" alt="Logo de Santiago Bernardi"> Blog Personal
+        </div>
+        <ul class="navbar_navegacion">
+            <li class="navbar_navegacion_item"><a href="#" class="navbar_link">Recientes</a></li>
+            <li class="navbar_navegacion_item"><a href="#" class="navbar_link">Calendario</a></li>
+        </ul>
+    </header>
+
+    <main class="main">
+        <section>
+            <h2>Agrega una nueva entrada</h2>
+            <form class="form" method="POST">
+                <p class="form_imput">
+                    <label for="titulo" class="form_label">Titulo</label>
+                    <input type="text" name="title" id="titulo" class="title">
+                </p>
+                <p class="form_imput">
+                    <label for="entry" class="form_label">Contenido</label>
+                    <textarea name="content" id="entry" class="form_textarea"></textarea>
+                </p>
+
+                <button type="submit" class="form_submit">Agregar</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Entradas recientes:</h2>
+            <article class="entry">
+                <div>
+                    <h3 class="Entry_title">
+                        Dia de gimnasio 
+                    </h3>
+                    <time datetime="01-10-2025" class="entry_date">* 01-10-2025</time>
+                </div>
+                <p class="entry_content">
+                    Hoy fui al gimansio y me toco hacer pecho y biceps.
+                </p>
+            </article>
+
+            {% for entrada in entradas %}
+
+            <article class="entry">
+                <div>
+                    <h3 class="Entry_title">
+                        {{ entrada.titulo }}
+                    </h3>
+                    <time datetime="01-10-2025" class="entry_date">* {{ entrada.fecha }}</time>
+                </div>
+                <p class="entry_content">
+                    {{ entrada.contenido }}
+                </p>
+            </article>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer_content">
+            <section class="left">
+                <a class="footer_item">Creado por Santiago Bernardi.</a>
+                <a class="footer_item">Mira muestros otros projectos.</a>
+            </section>
+            <section class="right">
+                <div class="footer_column">
+                    <a class="footer_item">Recientes</a>
+                    <a class="footer_item">Calendario</a>
+                </div>
+                <div class="footer_column">
+                    <a class="footer_item">Acerca de</a>
+                    <a class="footer_item">Como fue hecho esto</a>
+                </div>
+            </section>
+        </div>
+    </footer>
+</body>
+</html>
