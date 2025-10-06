@@ -4,7 +4,7 @@ from pymongo import MongoClient
 
 app = Flask(__name__)
 #Conexción con el servidor de MongoDB.
-cliente = MongoClient("mongodb+srv://santiagobernasb_db_user:46GqYfDvpgSGxerW@cluster0.arcazfh.mongodb.net/") 
+cliente = MongoClient("URL servidor") 
 #Conexción a la base de datos que voy a usar.
 app.db = cliente.blog_personal
 
